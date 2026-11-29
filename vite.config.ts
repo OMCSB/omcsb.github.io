@@ -22,7 +22,7 @@ export default defineConfig({
           // Split vendor libraries
           vendor: ['react', 'react-dom'],
           // Split animation library
-          animations: ['framer-motion', 'gsap', '@gsap/react', 'motion'],
+          animations: ['framer-motion'],
           // Split UI libraries
           ui: ['lucide-react', '@radix-ui/react-tooltip', 'next-themes', 'react-icons', 'daisyui', 'sonner'],
           // Split WebGL libraries
