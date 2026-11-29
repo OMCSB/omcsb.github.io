@@ -23,10 +23,9 @@ describe('header on small screens', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(toggle).toHaveAccessibleName('Close menu');
     expect(within(menu).getAllByRole('button').map((button) => button.textContent)).toEqual([
-      'About',
-      'Timeline',
-      'Projects',
-      'Skills',
+      'Work',
+      'How I work',
+      'Experience',
       'Contact',
     ]);
   });
@@ -37,11 +36,23 @@ describe('header on small screens', () => {
     section.scrollIntoView = vi.fn();
     const { menu } = openMenu();
 
-    fireEvent.click(within(menu).getByRole('button', { name: 'Projects' }));
+    fireEvent.click(within(menu).getByRole('button', { name: 'Work' }));
 
     expect(section.scrollIntoView).toHaveBeenCalled();
     expect(menu).not.toBeVisible();
     section.remove();
+  });
+
+  it('returns to the top from the name', () => {
+    const top = document.body.appendChild(document.createElement('section'));
+    top.id = 'hero';
+    top.scrollIntoView = vi.fn();
+    render(<Header />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Gareth Yauwira' }));
+
+    expect(top.scrollIntoView).toHaveBeenCalled();
+    top.remove();
   });
 
   it('closes on Escape and returns focus to the toggle', () => {
