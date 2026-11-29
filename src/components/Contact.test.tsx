@@ -62,4 +62,12 @@ describe('contact section', () => {
     expect(container.querySelector('a[href^="tel:"]')).toBeNull();
     expect(container).not.toHaveTextContent(/24 hours/i);
   });
+
+  it("keeps icons visible and the email link easy to tap", () => {
+    const { container } = render(<Contact />);
+
+    // The secondary colour is a surface colour, so icons drawn with it disappear.
+    expect(container.querySelector(".text-secondary")).toBeNull();
+    expect(screen.getByRole("link", { name: "gareth.yauwira@gmail.com" })).toHaveClass("min-h-11");
+  });
 });

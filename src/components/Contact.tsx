@@ -132,7 +132,7 @@ export const Contact = () => {
                     <p className="font-medium text-foreground">Email</p>
                     <a
                       href="mailto:gareth.yauwira@gmail.com"
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      className="inline-flex items-center min-h-11 text-muted-foreground hover:text-primary transition-colors"
                     >
                       gareth.yauwira@gmail.com
                     </a>
@@ -144,7 +144,7 @@ export const Contact = () => {
                   whileHover={{ x: 5 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div className="p-3 bg-secondary/10 text-secondary rounded-lg">
+                  <div className="p-3 bg-primary/10 text-primary rounded-lg">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
