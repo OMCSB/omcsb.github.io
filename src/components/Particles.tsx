@@ -120,6 +120,10 @@ const Particles: React.FC<ParticlesProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
+    // Without WebGL the renderer throws and takes the whole page down with it.
+    const probe = document.createElement('canvas');
+    if (!(probe.getContext('webgl2') ?? probe.getContext('webgl'))) return;
+
     const renderer = new Renderer({ depth: false, alpha: true });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);

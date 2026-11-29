@@ -1,124 +1,75 @@
-import { LayoutGroup, motion } from "framer-motion";
-import { Download, Eye } from "lucide-react";
-import RotatingText from "./RotatingText";
+import { motion } from "framer-motion";
+import { Download, MessageSquare } from "lucide-react";
 import Particles from "./Particles";
 
+const facts = [
+  "Work in use at a private hospital",
+  "Computer Science (Cybersecurity) degree",
+  "Open to roles and projects",
+];
+
 export const Hero = () => {
-  const scrollToProjects = () => {
-    const element = document.getElementById("projects");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
+      className="min-h-screen flex items-center relative overflow-hidden pt-24 pb-12"
     >
-
-      <div className="absolute inset-0">
-        <Particles
-          particleColors={["#ffffff", "#ffffff"]}
-          particleCount={200}
-          particleSpread={10}
-          speed={0.1}
-          particleBaseSize={100}
-          moveParticlesOnHover={false}
-          alphaParticles={false}
-          disableRotation={false}
-        />
-         
-      </div>
+      {!reducedMotion && (
+        // Invisible rather than hidden, so the canvas keeps its size when the theme changes.
+        <div aria-hidden="true" className="absolute inset-0 invisible dark:visible opacity-40">
+          <Particles
+            particleColors={["#ffffff"]}
+            particleCount={80}
+            particleSpread={10}
+            speed={0.1}
+            particleBaseSize={100}
+          />
+        </div>
+      )}
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, staggerChildren: 0.2, delayChildren: 0.3 }}
-        className="container mx-auto px-6 text-start relative z-20 max-w-7xl"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="container mx-auto px-6 max-w-5xl relative z-10"
       >
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-row flex-wrap text-3xl sm:text-4xl md:text-6xl gap-2 mb-6 text-center sm:text-left"
-        >
-          <LayoutGroup>
-            <p className="py-0.5 sm:py-1 md:py-2">I'm</p>
-            <RotatingText
-              texts={["Gareth", "Software Engineer", "Full-stack Developer"]}
-              mainClassName="px-2 md:px-3 bg-cyan-300 text-black rounded-lg overflow-hidden py-0.5 sm:py-1 md:py-2"
-              staggerFrom="last"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "-120%" }}
-              staggerDuration={0.025}
-              splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
-              transition={{ type: "spring", damping: 30, stiffness: 400 }}
-              rotationInterval={2000}
-            />
-          </LayoutGroup>
-        </motion.div>
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
+          Software people can rely on.
+        </h1>
+        <p className="text-base sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+          Full-stack developer. Healthcare software at CareDoct, client projects through RAG's Studio.
+        </p>
 
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="max-w-2xl text-sm sm:text-lg leading-relaxed text-left mx-auto sm:mx-0"
-        >
-          <p className="mb-3">
-            Full-stack developer with hands-on experience designing, building,
-            and deploying production-grade applications and automation systems.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center sm:justify-start items-center w-full mt-6"
-        >
-          <motion.button
-            onClick={scrollToProjects}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="btn-hero-primary flex items-center justify-center gap-2 text-base sm:text-lg w-full sm:w-auto h-12 rounded-xl"
+        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+          <button
+            type="button"
+            onClick={scrollToContact}
+            className="btn-hero-primary flex items-center justify-center gap-2 h-12"
           >
-            <Eye className="w-5 h-5" />
-            View Work
-          </motion.button>
-
-          <motion.a
+            <MessageSquare className="w-5 h-5" aria-hidden="true" />
+            Discuss a project
+          </button>
+          <a
             href="/assets/CV_GarethGlendiuzY_2.pdf"
             download
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="btn-hero-secondary flex items-center justify-center gap-2 text-base sm:text-lg w-full sm:w-auto h-12 rounded-xl"
+            className="btn-hero-secondary flex items-center justify-center gap-2 h-12"
           >
-            <Download className="w-5 h-5" />
+            <Download className="w-5 h-5" aria-hidden="true" />
             Download CV
-          </motion.a>
-        </motion.div>
+          </a>
+        </div>
 
-        {/* Scroll Indicator */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-1 h-3 bg-muted-foreground/50 rounded-full mt-2"
-            />
-          </motion.div>
-        </motion.div> */}
+        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 border-y border-border py-5 font-semibold">
+          {facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   );
