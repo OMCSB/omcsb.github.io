@@ -1,35 +1,57 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { projectsData } from '@/data/projects';
-import { timelineData } from '@/data/timeline';
 import { Projects } from './Projects';
-import { TimelineModal } from './Timeline/TimelineModal';
 
-const careDoct = timelineData.find((item) => item.company === 'CareDoct')!;
-
-describe('published work', () => {
-  it('shows every case study with the need it meets and my role', () => {
+describe('selected work', () => {
+  it('shows every case study in order', () => {
     render(<Projects />);
 
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
-    expect(screen.getAllByText('My role:')).toHaveLength(4);
-    // The partner case study has no confirmed reason yet.
-    expect(screen.getAllByText('The need:')).toHaveLength(3);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Selected work');
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Smoother insurance claims',
+      'Less time on clinical paperwork',
+      'Protecting patient privacy',
+      'Documentation tools for partners',
+      'Inventory and sales desktop app',
+      'Finn, a personal fund manager',
+      'P2ych3, a malicious link detector',
+    ]);
+  });
+
+  it('says whose work each card is', () => {
+    render(<Projects />);
+
+    expect(screen.getAllByText('CareDoct')).toHaveLength(4);
+    expect(screen.getAllByText('Client project')).toHaveLength(1);
+    expect(screen.getAllByText('Personal project')).toHaveLength(2);
   });
 
   it('lists no technologies for employer work', () => {
-    expect([...projectsData, careDoct].flatMap((entry) => entry.tech)).toEqual([]);
+    const employer = projectsData.filter((project) => project.label === 'CareDoct');
+
+    expect(employer).toHaveLength(4);
+    expect(employer.flatMap((project) => project.tech)).toEqual([]);
   });
 
-  it('gives each timeline entry its own id', () => {
-    const ids = timelineData.map((item) => item.id);
+  it('links no source for client work', () => {
+    const client = projectsData.find((project) => project.label === 'Client project');
 
-    expect(new Set(ids).size).toBe(ids.length);
+    expect(client).toBeDefined();
+    expect(client?.repoUrl).toBeUndefined();
   });
 
-  it('omits the technology heading when an entry lists none', () => {
-    render(<TimelineModal item={careDoct} isOpen onClose={() => {}} />);
+  it('states where Finn is heading', () => {
+    expect(projectsData.find((project) => project.id === 'finn')?.description).toContain(
+      'Your very own hedge fund',
+    );
+  });
 
-    expect(screen.queryByText('Technologies Used')).not.toBeInTheDocument();
+  it('links only to the public source', () => {
+    render(<Projects />);
+
+    const link = screen.getByRole('link');
+    expect(link).toHaveAccessibleName('Source for P2ych3, a malicious link detector');
+    expect(link).toHaveAttribute('href', 'https://github.com/OMCSB/P2ych3-Malicious-URL-Detector');
   });
 });
