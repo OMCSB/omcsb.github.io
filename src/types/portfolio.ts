@@ -1,32 +1,26 @@
-export interface TimelineItem {
+export interface ExperienceItem {
   id: string;
-  year: string;
-  title: string;
-  role?: string;
-  company?: string;
-  location?: string;
-  excerpt: string;
-  details: string;
-  tech: string[];
-  link?: string;
-  image?: string;
+  role: string;
+  company: string;
+  period: string;
+  summary?: string;
+  points: string[];
 }
 
 export interface Project {
   id: string;
   title: string;
+  label: 'CareDoct' | 'Client project' | 'Personal project';
+  problem?: string;
   description: string;
+  role?: string;
   tech: string[];
-  image: string;
-  liveUrl?: string;
   repoUrl?: string;
-  caseStudyUrl?: string;
 }
 
 export interface Skill {
   name: string;
   category: 'Frontend' | 'Backend' | 'Cloud' | 'Tools';
-  proficiency: number; // 0-100
 }
 
 export interface ContactForm {

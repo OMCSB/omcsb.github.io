@@ -7,7 +7,6 @@ import {
   AlertCircle,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
 import type { ContactForm } from "@/types/portfolio";
 
@@ -64,12 +63,10 @@ export const Contact = () => {
     };
 
     try {
-      // Mock API call - replace with actual endpoint
-      emailjs.send("service_q6bboui", "template_2e7gbjg", templateParams, {
+      await emailjs.send("service_q6bboui", "template_2e7gbjg", templateParams, {
         publicKey: "wqK-pfuw6jreDXY9R",
       });
 
-      // Simulate successful submission
       setSubmitStatus("success");
       setFormData({ name: "", email: "", message: "" });
       setErrors({});
@@ -88,7 +85,8 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    // Clip the slide-in offset, which otherwise widens the page on phones and pushes the menu button off screen.
+    <section id="contact" className="py-20 bg-background overflow-x-clip">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div
@@ -133,8 +131,8 @@ export const Contact = () => {
                   <div>
                     <p className="font-medium text-foreground">Email</p>
                     <a
-                      href="mailto:contact@example.com"
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      href="mailto:gareth.yauwira@gmail.com"
+                      className="inline-flex items-center min-h-11 text-muted-foreground hover:text-primary transition-colors"
                     >
                       gareth.yauwira@gmail.com
                     </a>
@@ -146,39 +144,19 @@ export const Contact = () => {
                   whileHover={{ x: 5 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div className="p-3 bg-secondary/10 text-secondary rounded-lg">
+                  <div className="p-3 bg-primary/10 text-primary rounded-lg">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Location</p>
-                    <p className="text-muted-foreground">Indonesia </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="flex items-center gap-4"
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="p-3 bg-success/10 text-success rounded-lg">
-                    <Phone className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Phone</p>
-                    <a
-                      href="tel:+62816757538"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      +62 8167-5753-8
-                    </a>
+                    <p className="text-muted-foreground">Remote · Indonesian</p>
                   </div>
                 </motion.div>
               </div>
 
               <div className="mt-8 pt-8 border-t border-border">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Currently available for freelance projects and full-time
-                  opportunities. Response time is typically within 24 hours.
+                  Currently available for freelance projects and full-time opportunities.
                 </p>
               </div>
             </div>
