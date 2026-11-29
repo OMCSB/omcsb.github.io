@@ -64,12 +64,10 @@ export const Contact = () => {
     };
 
     try {
-      // Mock API call - replace with actual endpoint
-      emailjs.send("service_q6bboui", "template_2e7gbjg", templateParams, {
+      await emailjs.send("service_q6bboui", "template_2e7gbjg", templateParams, {
         publicKey: "wqK-pfuw6jreDXY9R",
       });
 
-      // Simulate successful submission
       setSubmitStatus("success");
       setFormData({ name: "", email: "", message: "" });
       setErrors({});
@@ -88,7 +86,8 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    // Clip the slide-in offset, which otherwise widens the page on phones and pushes the menu button off screen.
+    <section id="contact" className="py-20 bg-background overflow-x-clip">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div
@@ -133,7 +132,7 @@ export const Contact = () => {
                   <div>
                     <p className="font-medium text-foreground">Email</p>
                     <a
-                      href="mailto:contact@example.com"
+                      href="mailto:gareth.yauwira@gmail.com"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
                       gareth.yauwira@gmail.com
