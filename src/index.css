@@ -47,10 +47,6 @@
     --input: 210 20% 94%;
     --ring: 210 95% 25%;
 
-    /* Timeline Specific */
-    --timeline-active: 195 85% 55%;
-    --timeline-inactive: 210 15% 85%;
-
     /* Sidebar */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -105,10 +101,6 @@
     --border: 210 20% 15%;
     --input: 210 20% 12%;
     --ring: 195 85% 55%;
-
-    /* Dark Timeline */
-    --timeline-active: 195 85% 55%;
-    --timeline-inactive: 210 15% 25%;
 
     /* Dark Sidebar */
     --sidebar-background: 240 5.9% 10%;
@@ -174,17 +166,7 @@
     background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
   }
 
-  .bg-timeline-inactive {
-    background-color: hsl(var(--timeline-inactive));
-  }
-
   /* Gradient Direction Utilities */
-  .from-timeline-active {
-    --tw-gradient-from: hsl(var(--timeline-active));
-    --tw-gradient-to: hsl(var(--timeline-active) / 0);
-    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-  }
-
   .to-accent-glow {
     --tw-gradient-to: hsl(var(--accent-glow));
   }
@@ -298,79 +280,6 @@
   }
 
 
-  /* Timeline Styles */
-  .timeline-rail {
-    position: relative;
-    background-color: hsl(var(--timeline-inactive));
-  }
-
-  .timeline-rail::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: linear-gradient(180deg, hsl(var(--timeline-active)), hsl(var(--accent-glow)));
-    height: var(--timeline-progress, 0%);
-    transition: height 0.3s ease-out;
-  }
-
-  .timeline-node {
-    border: 1px solid hsl(var(--border));
-    border-radius: 1rem;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    background-color: hsl(var(--card));
-    box-shadow: 0 8px 30px -5px hsl(var(--foreground) / 0.1);
-  }
-
-  .timeline-node:hover {
-    transform: scale(1.05);
-  }
-
-  .timeline-node:hover {
-    box-shadow: 0 0 40px hsl(var(--accent) / 0.3);
-    transform: translateY(-4px) scale(1.02);
-  }
-
-  .timeline-node:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
-
-  /* Skill Bars */
-  .skill-bar {
-    border-radius: 9999px;
-    height: 0.5rem;
-    overflow: hidden;
-    background-color: hsl(var(--muted));
-  }
-
-  .skill-progress {
-    height: 100%;
-    transition: all 0.7s ease-out;
-    background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
-  }
-
-  /* Project Cards */
-  .project-card {
-    border: 1px solid hsl(var(--border));
-    border-radius: 1rem;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
-    box-shadow: 0 8px 30px -5px hsl(var(--foreground) / 0.1);
-  }
-
-  .project-card:hover {
-    transform: scale(1.05);
-  }
-
-  .project-card:hover {
-    box-shadow: 0 0 40px hsl(var(--accent) / 0.3);
-  }
-
   /* Glass Effect */
   .glass {
     background: rgba(255, 255, 255, 0.1);
@@ -381,15 +290,5 @@
   .dark .glass {
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  /* Scrollbar Hide */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
   }
 }
