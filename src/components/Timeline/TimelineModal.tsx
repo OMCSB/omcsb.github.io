@@ -110,21 +110,23 @@ export const TimelineModal = ({ item, isOpen, onClose }: TimelineModalProps) => 
                 </div>
 
                 {/* Tech Stack */}
-                <div className="mb-8">
-                  <h3 className="text-lg font-semibold text-foreground mb-4">
-                    Technologies Used
-                  </h3>
-                  <div className="flex flex-wrap gap-3">
-                    {item.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-4 py-2 bg-accent/10 text-accent text-sm font-medium rounded-full border border-accent/20 hover:bg-accent/20 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {item.tech.length > 0 && (
+                  <div className="mb-8">
+                    <h3 className="text-lg font-semibold text-foreground mb-4">
+                      Technologies Used
+                    </h3>
+                    <div className="flex flex-wrap gap-3">
+                      {item.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-4 py-2 bg-accent/10 text-accent text-sm font-medium rounded-full border border-accent/20 hover:bg-accent/20 transition-colors"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Link */}
                 {item.link && (

@@ -22,12 +22,12 @@ export const Projects = () => {
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Featured Projects</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A selection of projects showcasing my expertise in full-stack development, 
-            cloud architecture, and scalable systems
+            Work that helps healthcare teams spend less time on paperwork and
+            handle patient information with care
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {projectsData.map((project, index) => (
             <motion.div
               key={project.id}
@@ -40,7 +40,7 @@ export const Projects = () => {
               {/* Project Image */}
               <div className="aspect-video bg-gradient-card relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <div className="text-6xl font-bold text-white/20">
+                  <div aria-hidden="true" className="text-6xl font-bold uppercase opacity-20">
                     {project.title.split(' ').map(word => word[0]).join('').slice(0, 2)}
                   </div>
                 </div>
@@ -52,22 +52,38 @@ export const Projects = () => {
                 <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
                   {project.title}
                 </h3>
-                
+
+                {project.problem && (
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    <span className="font-bold text-foreground">The need:</span>{' '}
+                    {project.problem}
+                  </p>
+                )}
+
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   {project.description}
                 </p>
 
+                {project.role && (
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    <span className="font-bold text-foreground">My role:</span>{' '}
+                    {project.role}
+                  </p>
+                )}
+
                 {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-muted text-muted-foreground text-sm font-medium rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {project.tech.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 bg-muted text-muted-foreground text-sm font-medium rounded-full"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 {/* Project Links */}
                 <div className="flex gap-3">

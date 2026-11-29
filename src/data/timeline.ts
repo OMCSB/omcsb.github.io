@@ -15,21 +15,16 @@ export const timelineData: TimelineItem[] = [
    //  link: "https://github.com/example/healthcare-billing",
   },
   {
-    id: "2025",
+    id: "2025-caredoct",
     year: "2025",
-    title: "Full-stack Developer",
-    role: "Full-stack Developer",
+    title: "Full-stack Software Engineer",
+    role: "Full-stack Software Engineer",
     company: "CareDoct",
     location: "Remote",
     excerpt:
-      "Leading scalable architecture for healthcare systems.",
-    details: `Architected and implemented a comprehensive platform for healthcare that processes over 10+ consultations daily. Led a team of 2 engineers in designing fault-tolerant systems with 90% uptime.
-
-Key achievements:
-• Built automated RPA system with AWS ECS integration reducing manual healthcare document processing by 80% 
-• Implemented Redis job queuing, parallel processing, and fuzzy matching algorithms achieving 85% accuracy in patient billing verification  
-• Established complete CI/CD infrastructure using GitHub Actions, Docker containerization, and AWS services`,
-    tech: ["FastAPI", "MongoDB", "Redis", "GCP", "AWS", "React"],
+      "Building software that helps healthcare teams spend less time on administration.",
+    details: `Since 2025 I have been building software that helps healthcare teams spend less time on administration and handle patient information with care.`,
+    tech: [],
    //  link: "https://github.com/example/healthcare-billing",
   },
   {
