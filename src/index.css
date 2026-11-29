@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Modern Portfolio Design System - All colors, gradients, fonts, animations defined here */
 
@@ -26,18 +28,18 @@
     --secondary-foreground: 210 15% 12%;
 
     /* Accent System */
-    --accent: 195 85% 55%;
+    --accent: 201 96% 32%;
     --accent-foreground: 0 0% 100%;
     --accent-glow: 195 85% 65%;
 
     /* Muted Tones */
     --muted: 210 15% 96%;
-    --muted-foreground: 210 15% 45%;
+    --muted-foreground: 210 15% 40%;
 
     /* Status Colors */
-    --destructive: 0 85% 60%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --success: 142 85% 45%;
+    --success: 142 76% 26%;
     --success-foreground: 0 0% 100%;
 
     /* Interactive States */
