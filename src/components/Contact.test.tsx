@@ -51,4 +51,15 @@ describe('contact section', () => {
       'mailto:gareth.yauwira@gmail.com',
     );
   });
+
+  it("shows where Gareth works from and no phone number", () => {
+    const { container } = render(<Contact />);
+
+    expect(screen.getByText("Remote · Indonesian")).toBeInTheDocument();
+    expect(
+      screen.getByText("Currently available for freelance projects and full-time opportunities."),
+    ).toBeInTheDocument();
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(container).not.toHaveTextContent(/24 hours/i);
+  });
 });

@@ -7,7 +7,6 @@ import {
   AlertCircle,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
 import type { ContactForm } from "@/types/portfolio";
 
@@ -150,34 +149,14 @@ export const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Location</p>
-                    <p className="text-muted-foreground">Indonesia </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="flex items-center gap-4"
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="p-3 bg-success/10 text-success rounded-lg">
-                    <Phone className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Phone</p>
-                    <a
-                      href="tel:+62816757538"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      +62 8167-5753-8
-                    </a>
+                    <p className="text-muted-foreground">Remote · Indonesian</p>
                   </div>
                 </motion.div>
               </div>
 
               <div className="mt-8 pt-8 border-t border-border">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Currently available for freelance projects and full-time
-                  opportunities. Response time is typically within 24 hours.
+                  Currently available for freelance projects and full-time opportunities.
                 </p>
               </div>
             </div>
